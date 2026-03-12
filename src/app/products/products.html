@@ -1,0 +1,25 @@
+
+<div class="container mt-5">
+  <div class="row">
+
+    <div class="col-md-3" *ngFor="let p of products">
+
+      <div class="card mb-4">
+
+        <img src="{{p.image}}" class="card-img-top">
+
+        <div class="card-body text-center">
+          <h5 class="card-title">Product {{p.name}}</h5>
+          <p class="card-text">$ {{p.price}}00</p>
+
+          <button class="btn btn-primary">
+            Add to Cart
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
