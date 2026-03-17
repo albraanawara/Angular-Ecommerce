@@ -1,20 +1,41 @@
-
 <div class="container mt-5">
   <div class="row">
 
-    <div class="col-md-3" *ngFor="let p of products">
+    <div class="col-md-4" *ngFor="let product of products">
 
-      <div class="card mb-4">
+      <div class="card mb-4 text-center">
 
-        <img src="{{p.image}}" class="card-img-top">
+       <img src="{{product.image}}" class="card-img-top">
 
-        <div class="card-body text-center">
-          <h5 class="card-title">Product {{p.name}}</h5>
-          <p class="card-text">$ {{p.price}}00</p>
+        <div class="card-body">
 
-          <button class="btn btn-primary">
-            Add to Cart
+          <h5 class="card-title">{{ product.name }}</h5>
+
+          <!-- Price with style binding -->
+         <p
+  class="card-text fw-bold"
+  [style.color]="product.price > 100 ? 'red' : 'green'"
+>
+  $ {{ product.price }}
+</p>
+
+          <!-- Stock badge with class binding -->
+          <span
+            class="badge"
+            [ngClass]="product.inStock ? 'bg-success' : 'bg-danger'"
+          >
+            {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+          </span>
+
+          <div class="mt-3">
+          <button
+            class="btn btn-primary"
+            [disabled]="!product.inStock"
+          >
+          Buy Now
           </button>
+          </div>
+
         </div>
 
       </div>

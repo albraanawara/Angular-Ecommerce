@@ -1,0 +1,19 @@
+<app-card>
+
+  <h5 card-title>{{product.name}}</h5>
+
+  <div card-body>
+    <img [src]="product.image" class="img-fluid mb-2">
+
+    <p>{{product.description}}</p>
+
+    <p class="text-primary fw-bold">
+      ${{product.price}}
+    </p>
+  </div>
+
+  <div card-footer>
+    Category: {{product.category}} | Qty: {{product.quantity}}
+  </div>
+
+</app-card>
